@@ -506,7 +506,7 @@ extension L10n {
         "mrr.unauthorized": "O token foi recusado: verifique-o ou crie um novo.",
         "mrr.failed": "Não foi possível contactar o MRRCalendar (%1$@).",
         "night.displays": "Pôr também os ecrãs do Mac em repouso",
-        "night.displaysNote": "Só os ecrãs, não o Mac. Se o macOS pedir a palavra-passe quando o ecrã se desliga (definições de Ecrã bloqueado), a sessão fica bloqueada durante a noite. Acordá-los na secretária (rato, teclado) acende tudo; se a sessão não for desbloqueada em 20 segundos, o modo noite recomeça. Uma sessão remota (RustDesk…) não o faz: os ecrãs mostram preto na secretária e a imagem remota mantém-se normal. Reiniciar o Mac termina o modo noite.",
+        "night.displaysNote": "Só os ecrãs, não o Mac. Se o macOS pedir a palavra-passe quando o ecrã se desliga (definições de Ecrã bloqueado), a sessão fica bloqueada durante a noite. Acordá-los na secretária (rato, teclado) acende tudo; se ninguém desbloquear e usar o Mac (teclado, rato) em 20 segundos, o modo noite recomeça: uma chamada recebida ou uma notificação, por si só, não o terminam. Uma sessão remota (RustDesk…) não o faz: os ecrãs mostram preto na secretária e a imagem remota mantém-se normal. Reiniciar o Mac termina o modo noite.",
         "action.night": "Modo noite",
         "night.note": "Desliga a iluminação do teclado e o DisplayPad e silencia o som; prima de novo para repor tudo como estava.",
         "night.active": "Modo noite ativo",

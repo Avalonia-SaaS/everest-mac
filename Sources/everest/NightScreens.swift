@@ -8,8 +8,10 @@ import IOKit.pwr_mgt
 /// nudged mouse, or a remote-control session (RustDesk and the like hold a
 /// "prevent display sleep" assertion and inject input), wakes them.
 /// - Woken on the desk (no remote session): the whole night mode ends, as
-///   with the night key. If the session is still locked 20 s later (nobody
-///   there to unlock it), night mode starts again.
+///   with the night key. Unless someone uses the keyboard or mouse and the
+///   session is unlocked within 20 s, night mode starts again: a screen woken
+///   by an incoming call or a notification on a Mac without a screen lock
+///   (the session is then always "unlocked") is nobody at the desk.
 /// - Held awake by a remote session: their gamma tables turn black, so the
 ///   screens look off on the desk but the picture sent away is untouched
 ///   (the tables apply after capture); when the session lets go, they sleep
@@ -51,11 +53,16 @@ enum NightScreens {
 
     enum Trial: Equatable { case wait, over, nightAgain }
 
-    /// After a wake on the desk: unlocked, the night is over; still locked
-    /// after 20 s, or a remote session meanwhile, night mode again.
-    static func trial(elapsed: TimeInterval, locked: Bool, remote: Bool) -> Trial {
+    /// After a wake on the desk: unlocked and used (keyboard or mouse input
+    /// since the wake was seen), the night is over; otherwise, after 20 s, or
+    /// at once for a remote session, night mode again. The input that woke
+    /// the screens came before the wake was seen and does not count: a mouse
+    /// nudged by a cupboard door is not someone at the desk.
+    /// `inputSinceWake`: nil when the idle time cannot be read (then
+    /// unlocked is enough, as before).
+    static func trial(elapsed: TimeInterval, locked: Bool, remote: Bool, inputSinceWake: Bool?) -> Trial {
         if remote { return .nightAgain }
-        if !locked { return .over }
+        if !locked, inputSinceWake ?? true { return .over }
         return elapsed >= 20 ? .nightAgain : .wait
     }
 
@@ -128,13 +135,19 @@ enum NightScreens {
 
                 if let t = wokenAt {
                     let remote = remoteSession()
-                    switch trial(elapsed: now.timeIntervalSince(t), locked: sessionLocked(), remote: remote != nil) {
+                    let elapsed = now.timeIntervalSince(t)
+                    let locked = sessionLocked()
+                    // `caffeinate -u` (NightMode.end) does not reset the idle time.
+                    let input = hidIdleTime().map { $0 < elapsed }
+                    switch trial(elapsed: elapsed, locked: locked, remote: remote != nil, inputSinceWake: input) {
                     case .wait: break
                     case .over:
-                        log("session unlocked — night mode over")
+                        log("session unlocked and used — night mode over")
                         wokenAt = nil
                     case .nightAgain:
-                        log(remote.map { "\($0) connected — night mode again" } ?? "still locked after 20 s — night mode again")
+                        log(remote.map { "\($0) connected — night mode again" }
+                            ?? (locked ? "still locked after 20 s — night mode again"
+                                       : "nobody used the keyboard or mouse in 20 s — night mode again"))
                         wokenAt = nil
                         NightMode.begin()
                     }
@@ -152,7 +165,7 @@ enum NightScreens {
                 case .none:
                     if blackedOut, enforce { blackOut(onlyIfLost: true) }
                 case .wake:
-                    log("woken on the desk — night mode off, back on in 20 s unless the session is unlocked")
+                    log("woken on the desk — night mode off, back on in 20 s unless someone unlocks and uses the Mac")
                     wokenAt = now
                     awakeSince = nil
                     NightMode.end()

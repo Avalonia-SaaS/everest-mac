@@ -506,7 +506,7 @@ extension L10n {
         "mrr.unauthorized": "Tunnus hylättiin: tarkista se tai luo uusi.",
         "mrr.failed": "MRRCalendariin ei saatu yhteyttä (%1$@).",
         "night.displays": "Laita myös Macin näytöt lepoon",
-        "night.displaysNote": "Vain näytöt, ei Macia. Jos macOS kysyy salasanaa näytön sammuessa (Lukitusnäytön asetukset), istunto lukitaan yön ajaksi. Herättäminen paikan päällä (hiiri, näppäimistö) sytyttää kaiken; jos istuntoa ei avata 20 sekunnissa, yötila alkaa uudelleen. Etäistunto (RustDesk…) ei tee niin: näytöt näyttävät silloin paikan päällä mustaa, mutta etäkuva pysyy normaalina. Macin uudelleenkäynnistys lopettaa yötilan.",
+        "night.displaysNote": "Vain näytöt, ei Macia. Jos macOS kysyy salasanaa näytön sammuessa (Lukitusnäytön asetukset), istunto lukitaan yön ajaksi. Herättäminen paikan päällä (hiiri, näppäimistö) sytyttää kaiken; jos kukaan ei avaa ja käytä Macia (näppäimistö, hiiri) 20 sekunnissa, yötila alkaa uudelleen: saapuva puhelu tai ilmoitus ei yksinään lopeta sitä. Etäistunto (RustDesk…) ei tee niin: näytöt näyttävät silloin paikan päällä mustaa, mutta etäkuva pysyy normaalina. Macin uudelleenkäynnistys lopettaa yötilan.",
         "action.night": "Yötila",
         "night.note": "Sammuttaa näppäimistön valot ja DisplayPadin ja mykistää äänen; paina uudelleen palauttaaksesi kaiken ennalleen.",
         "night.active": "Yötila päällä",

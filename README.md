@@ -45,8 +45,9 @@ and it keeps itself up to date.
   dial and D1–D4 screens and the DisplayPad off and mutes the sound; the
   same key brings everything back as it was. Nothing is written to flash.
   The Mac's screens sleep too. Waking them on the desk (mouse, keyboard)
-  brings everything back, and night mode starts again if the session is not
-  unlocked within 20 seconds. A remote session (RustDesk, Screen Sharing…)
+  brings everything back, and night mode starts again unless someone unlocks
+  and uses the Mac (keyboard, mouse) within 20 seconds: a screen woken by an
+  incoming call or a notification does not end it, screen lock or not. A remote session (RustDesk, Screen Sharing…)
   leaves night mode on: the screens show black on the desk, with the remote
   picture untouched. Restarting the Mac ends night mode.
 - **Profiles** — the keyboard's five hardware profiles, each with its own

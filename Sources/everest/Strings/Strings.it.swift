@@ -506,7 +506,7 @@ extension L10n {
         "mrr.unauthorized": "Il token è stato rifiutato: controllalo o creane uno nuovo.",
         "mrr.failed": "Impossibile raggiungere MRRCalendar (%1$@).",
         "night.displays": "Metti in stop anche gli schermi del Mac",
-        "night.displaysNote": "Solo gli schermi, non il Mac. Se macOS chiede la password quando lo schermo si spegne (impostazioni Blocco schermo), la sessione resta bloccata durante la notte. Risvegliarli alla scrivania (mouse, tastiera) riaccende tutto; se la sessione non viene sbloccata entro 20 secondi, la modalità notte riprende. Una sessione remota (RustDesk…) non lo fa: sulla scrivania gli schermi mostrano nero, l'immagine remota resta normale. Riavviare il Mac termina la modalità notte.",
+        "night.displaysNote": "Solo gli schermi, non il Mac. Se macOS chiede la password quando lo schermo si spegne (impostazioni Blocco schermo), la sessione resta bloccata durante la notte. Risvegliarli alla scrivania (mouse, tastiera) riaccende tutto; se nessuno sblocca e usa il Mac (tastiera, mouse) entro 20 secondi, la modalità notte riprende: una chiamata in arrivo o una notifica da sole non la terminano. Una sessione remota (RustDesk…) non lo fa: sulla scrivania gli schermi mostrano nero, l'immagine remota resta normale. Riavviare il Mac termina la modalità notte.",
         "action.night": "Modalità notte",
         "night.note": "Spegne l'illuminazione della tastiera e il DisplayPad e silenzia l'audio; premi di nuovo per ripristinare tutto.",
         "night.active": "Modalità notte attiva",

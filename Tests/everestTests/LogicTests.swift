@@ -140,10 +140,15 @@ final class LogicTests: XCTestCase {
         XCTAssertEqual(S.step(enforce: false, awakeFor: 5, remote: false, blackedOut: false), .none)
         XCTAssertNotNil(S.bootTime())
 
-        XCTAssertEqual(S.trial(elapsed: 5, locked: true, remote: false), .wait)
-        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: false), .over, "unlocked: someone is there")
-        XCTAssertEqual(S.trial(elapsed: 20, locked: true, remote: false), .nightAgain)
-        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: true), .nightAgain, "a remote session: dark on the desk")
+        XCTAssertEqual(S.trial(elapsed: 5, locked: true, remote: false, inputSinceWake: true), .wait, "typing the password")
+        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: false, inputSinceWake: true), .over, "unlocked and used: someone is there")
+        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: false, inputSinceWake: false), .wait,
+                       "no screen lock, nobody touching anything (an incoming call woke the screens)")
+        XCTAssertEqual(S.trial(elapsed: 20, locked: false, remote: false, inputSinceWake: false), .nightAgain)
+        XCTAssertEqual(S.trial(elapsed: 20, locked: true, remote: false, inputSinceWake: false), .nightAgain)
+        XCTAssertEqual(S.trial(elapsed: 20, locked: true, remote: false, inputSinceWake: true), .nightAgain, "nobody unlocked it")
+        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: false, inputSinceWake: nil), .over, "idle time unreadable: unlocked is enough")
+        XCTAssertEqual(S.trial(elapsed: 5, locked: false, remote: true, inputSinceWake: true), .nightAgain, "a remote session: dark on the desk")
     }
 
     /// After the night, the screens stay held on while the session is locked,
