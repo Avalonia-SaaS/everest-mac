@@ -1,0 +1,8 @@
+{
+  "version": "0.2.6",
+  "date": "2026-12-06",
+  "headline": "Night mode stays on when a call or a notification wakes the screens.",
+  "items": [
+    { "title": "Night mode holds with nobody at the desk", "detail": "On a Mac without a screen lock, an incoming call or a notification that woke the screens ended night mode, and the keyboard and DisplayPad stayed lit until you came back. Night mode now ends only if someone uses the keyboard or mouse within 20 seconds; otherwise it starts again." }
+  ]
+}
